@@ -1,0 +1,41 @@
+## C# / .NET gitignore
+
+# Build output
+bin/
+obj/
+out/
+
+# Coverage results
+coverage-results/
+*.coverage
+*.coveragexml
+
+# Test results
+TestResults/
+*.trx
+
+# Visual Studio files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# Visual Studio Code
+.vscode/
+
+# Rider
+.idea/
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# OS files
+.DS_Store
+Thumbs.db

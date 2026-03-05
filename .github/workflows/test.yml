@@ -1,0 +1,73 @@
+# ============================================================
+# GitHub Actions Workflow – C# Search Library (MC/DC Tests)
+# Assignment 1 – Software Quality Engineering
+# Runs automatically on every push or pull request to main
+# ============================================================
+
+name: Run MC/DC Tests on Push
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    name: Build, Test & Coverage
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Download repository code onto the runner machine
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Step 2: Install .NET 8 SDK (free, official Microsoft action)
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      # Step 3: Restore all NuGet packages (MSTest, coverlet)
+      - name: Restore Dependencies
+        run: dotnet restore SearchLibrary/tests/SearchLibrary.Tests.csproj
+
+      # Step 4: Compile the main source library
+      - name: Build Source Library
+        run: dotnet build SearchLibrary/SearchLibrary.csproj --no-restore
+
+      # Step 5: Run all 44 MC/DC test cases with code coverage
+      - name: Run MC/DC Test Cases
+        run: >
+          dotnet test SearchLibrary/tests/SearchLibrary.Tests.csproj
+          --no-restore
+          --collect:"XPlat Code Coverage"
+          --results-directory ./coverage-results
+          --logger "trx;LogFileName=test-results.trx"
+
+      # Step 6: Upload coverage results as downloadable artifact
+      - name: Upload Coverage Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage-results/
+          retention-days: 30
+
+      # Step 7: Upload test results (.trx file)
+      - name: Upload Test Results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: coverage-results/test-results.trx
+          retention-days: 30
+
+      # Step 8: Print summary to console
+      - name: Display Test Summary
+        if: always()
+        run: |
+          echo "========================================="
+          echo "  MC/DC Test Execution Complete"
+          echo "  Coverage report uploaded as artifact"
+          echo "  Check Actions tab to download report"
+          echo "========================================="
