@@ -7,9 +7,11 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.10.0" />
     <!-- MSTest framework -->
     <PackageReference Include="MSTest.TestAdapter"   Version="3.3.1" />
     <PackageReference Include="MSTest.TestFramework" Version="3.3.1" />

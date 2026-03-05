@@ -9,4 +9,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- Keep test sources out of the production library compilation. -->
+    <Compile Remove="tests/**/*.cs" />
+  </ItemGroup>
+
 </Project>
